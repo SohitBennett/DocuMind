@@ -1,0 +1,114 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  @apply bg-ink-50 text-ink-900 font-sans antialiased;
+  font-feature-settings: 'ss01', 'cv11';
+}
+
+/* Custom scrollbar — minimal, no chrome look */
+*::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+*::-webkit-scrollbar-track {
+  background: transparent;
+}
+*::-webkit-scrollbar-thumb {
+  background: rgba(35, 34, 31, 0.12);
+  border-radius: 9999px;
+  border: 2px solid transparent;
+  background-clip: padding-box;
+}
+*::-webkit-scrollbar-thumb:hover {
+  background: rgba(35, 34, 31, 0.22);
+  background-clip: padding-box;
+}
+
+/* Markdown surface */
+.prose-doc {
+  @apply text-[15px] leading-7 text-ink-900;
+}
+.prose-doc p {
+  @apply my-3;
+}
+.prose-doc h1,
+.prose-doc h2,
+.prose-doc h3 {
+  @apply font-semibold mt-5 mb-2;
+}
+.prose-doc h1 {
+  @apply text-xl;
+}
+.prose-doc h2 {
+  @apply text-lg;
+}
+.prose-doc h3 {
+  @apply text-base;
+}
+.prose-doc ul,
+.prose-doc ol {
+  @apply my-3 pl-6;
+}
+.prose-doc ul {
+  list-style: disc;
+}
+.prose-doc ol {
+  list-style: decimal;
+}
+.prose-doc li {
+  @apply my-1;
+}
+.prose-doc code {
+  @apply font-mono text-[13px] bg-ink-100 px-1.5 py-0.5 rounded;
+}
+.prose-doc pre {
+  @apply font-mono text-[13px] bg-ink-950 text-ink-50 rounded-lg p-4 overflow-x-auto my-4;
+}
+.prose-doc pre code {
+  @apply bg-transparent p-0 text-inherit;
+}
+.prose-doc a {
+  @apply text-accent underline underline-offset-2 decoration-accent/40 hover:decoration-accent;
+}
+.prose-doc blockquote {
+  @apply border-l-2 border-ink-300 pl-4 italic text-ink-600 my-3;
+}
+.prose-doc sup {
+  @apply text-accent font-medium;
+}
+
+/* Citation chips inside answer */
+.citation-chip {
+  @apply inline-flex items-center justify-center align-baseline ml-0.5 px-1.5 min-w-[18px] h-[18px]
+         text-[10px] font-semibold rounded-md bg-accent/15 text-accent
+         hover:bg-accent/25 transition-colors cursor-pointer;
+}
+
+/* Dotted streaming cursor */
+.caret::after {
+  content: '';
+  display: inline-block;
+  width: 7px;
+  height: 16px;
+  margin-left: 3px;
+  background: currentColor;
+  vertical-align: -2px;
+  animation: blink 1s steps(2, start) infinite;
+}
+@keyframes blink {
+  to {
+    visibility: hidden;
+  }
+}
